@@ -1,4 +1,4 @@
-// Neon Kart Grand Prix — make.fun entry point (Node 22+, standard library only).
+// AURORAVELOCITY — make.fun entry point (Node 22+, standard library only).
 // Copies this repository's game/ and screenshots/ into the output directory
 // (/output in the grader, MAKEFUN_OUTPUT_DIR elsewhere) and writes dossier.json
 // with the vendored make.fun library, byte-identical on repeated runs.

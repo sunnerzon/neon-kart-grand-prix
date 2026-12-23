@@ -1,6 +1,5 @@
-// Neon Kart Grand Prix — the Aurora Bay circuit.
-// A closed Catmull-Rom loop sampled into evenly spaced points. Everything the
-// race needs (road edge, progress, AI steering, minimap) reads from these samples.
+// The Aurora Bay circuit: a closed Catmull-Rom loop sampled into evenly spaced
+// points. Road edge, progress, AI steering and the minimap all read these samples.
 'use strict';
 
 const Track = (() => {
@@ -40,7 +39,7 @@ const Track = (() => {
   }
   const N = pts.length;
 
-  // Tangent angle + left normal per sample, and cumulative length.
+  // Tangent angle + cumulative length per sample.
   const ang = new Float64Array(N), cum = new Float64Array(N + 1);
   for (let i = 0; i < N; i++) {
     const a = pts[(i - 1 + N) % N], b = pts[(i + 1) % N];
@@ -62,7 +61,7 @@ const Track = (() => {
   // Nearest sample to (x,y), searching a window around `hint` first.
   function nearest(x, y, hint) {
     let best = hint, bestD = Infinity;
-    for (let k = -40; k <= 60; k++) {
+    for (let k = -30; k <= 45; k++) {
       const i = (((hint + k) % N) + N) % N;
       const dx = pts[i][0] - x, dy = pts[i][1] - y, d = dx * dx + dy * dy;
       if (d < bestD) { bestD = d; best = i; }

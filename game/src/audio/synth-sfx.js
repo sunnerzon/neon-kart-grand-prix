@@ -1,4 +1,4 @@
-// Tiny WebAudio synth: engine hum, item jingles, countdown beeps, a finish fanfare.
+// Tiny WebAudio synth: engine hum, item jingles, countdown beeps, finish fanfare.
 // No audio files, no network — every sound is an oscillator or filtered noise.
 'use strict';
 
@@ -65,6 +65,7 @@ const Sfx = (() => {
     },
     beep(final) { tone(final ? 880 : 440, final ? 0.5 : 0.18, 'square', 0.18); },
     pickup() { tone(660, 0.09, 'square', 0.14); tone(990, 0.14, 'square', 0.14, null, 0.08); },
+    roulette() { tone(880, 0.05, 'square', 0.07); },
     boost() { noise(0.45, 0.16, 1400); tone(300, 0.4, 'sawtooth', 0.08, 900); },
     slip() { tone(900, 0.45, 'sine', 0.18, 180); },
     shield() { tone(520, 0.25, 'sine', 0.15, 780); },
